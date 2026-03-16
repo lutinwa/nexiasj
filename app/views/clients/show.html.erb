@@ -1,0 +1,139 @@
+<!-- Header -->
+<header class="sticky top-0 z-10 bg-background border-b border-border px-6 py-4">
+    <div class="flex items-center justify-between">
+        <div class="flex items-center gap-4">
+            <a href="<%= clients_path %>" class="flex items-center gap-2 text-muted hover:text-foreground transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Back to Clients
+            </a>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="<%= edit_client_path(@client.id) %>" class="px-4 py-2 bg-accent border border-border rounded-lg text-foreground hover:bg-border transition-colors">
+                Edit Client
+            </a>
+            <button class="px-4 py-2 bg-red-600 rounded-lg text-white hover:bg-red-700 transition-colors">
+                Delete Client
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Content -->
+<div class="p-6 space-y-6">
+    <!-- Client Header -->
+    <div class="flex items-start justify-between">
+        <div class="flex items-center gap-4">
+            <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center text-2xl font-bold">
+                AC
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold"><%= @client.name %></h1>
+                <p class="text-muted">Client ID: CLT-001</p>
+            </div>
+        </div>
+        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-sm font-medium">
+            Active
+        </span>
+    </div>
+
+    <!-- Client Details Card -->
+    <div class="bg-card border border-border rounded-lg p-6">
+        <h2 class="text-lg font-semibold mb-4">Client Information</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div>
+                <label class="text-sm text-muted block mb-1">Client Name</label>
+                <p class="text-foreground font-medium"><%= @client.name %></p>
+            </div>
+            <div>
+                <label class="text-sm text-muted block mb-1">Contact Person</label>
+                <p class="text-foreground font-medium"><%= @client.contact_person %></p>
+            </div>
+            <div>
+                <label class="text-sm text-muted block mb-1">Email Address</label>
+                <p class="text-foreground font-medium"><%= @client.contact_email %></p>
+            </div>
+            <div>
+                <label class="text-sm text-muted block mb-1">Phone Number</label>
+                <p class="text-foreground font-medium"><%= @client.phone %></p>
+            </div>
+            <div class="md:col-span-2">
+                <label class="text-sm text-muted block mb-1">Address</label>
+                <p class="text-foreground font-medium truncate "><%= @client.address %></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="bg-card border border-border rounded-lg p-4">
+            <p class="text-sm text-muted mb-1">Total Engagements</p>
+            <p class="text-2xl font-bold"><%= @client.engagements.count %></p>
+        </div>
+        <div class="bg-card border border-border rounded-lg p-4">
+            <p class="text-sm text-muted mb-1">Active Engagements</p>
+            <p class="text-2xl font-bold text-green-400"><%= @client.engagements.where(status: "active").count %></p>
+        </div>
+        <div class="bg-card border border-border rounded-lg p-4">
+            <p class="text-sm text-muted mb-1">Total Fees Charged</p>
+            <p class="text-2xl font-bold">$ <%= @client.engagements.sum(:fees_charged) %></p>
+        </div>
+        <div class="bg-card border border-border rounded-lg p-4">
+            <p class="text-sm text-muted mb-1">Reimbursements</p>
+            <p class="text-2xl font-bold">$ <%= @client.engagements.sum(:reimbursement_billed) %></p>
+        </div>
+    </div>
+
+    <!-- Engagements Section -->
+    <div class="bg-card border border-border rounded-lg">
+        <div class="p-4 border-b border-border flex items-center justify-between">
+            <h2 class="text-lg font-semibold">Client Engagements</h2>
+            <a href="<%= new_client_engagement_path(@client.id) %>" class="px-4 py-2 bg-foreground text-background rounded-lg font-medium hover:bg-foreground/90 transition-colors text-sm">
+                New Engagement
+            </a>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead>
+                    <tr class="border-b border-border">
+                        <th class="text-left px-4 py-3 text-sm font-medium text-muted">Code</th>
+                        <th class="text-left px-4 py-3 text-sm font-medium text-muted">Type</th>
+                        <th class="text-left px-4 py-3 text-sm font-medium text-muted">Year</th>
+                        <th class="text-left px-4 py-3 text-sm font-medium text-muted">Status</th>
+                        <th class="text-left px-4 py-3 text-sm font-medium text-muted">Fees Charged</th>
+                        <th class="text-left px-4 py-3 text-sm font-medium text-muted">Reimbursement</th>
+                        <th class="text-left px-4 py-3 text-sm font-medium text-muted">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% @engagements.each do |engagement| %>
+                    <tr class="border-b border-border hover:bg-accent/50 transition-colors">
+
+                        <td class="px-4 py-3">
+                          <span class="font-mono text-sm"><%= engagement.code %></span>
+                        </td>
+                        <td class="px-4 py-3">
+                            <span class="px-2 py-1 bg-blue-500/20 text-blue-400 rounded text-xs font-medium"><%= engagement.engagement_type %></span>
+                        </td>
+                        <td class="px-4 py-3 text-sm"><%= engagement.start_year %></td>
+                        <td class="px-4 py-3">
+                            <span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded text-xs font-medium"><%= engagement.status %></span>
+                        </td>
+                        <td class="px-4 py-3 text-sm font-medium">$ <%= engagement.fees_charged %></td>
+                        <td class="px-4 py-3 text-sm">$ <%= engagement.reimbursement_billed %></td>
+                        <td class="px-4 py-3">
+                            <div class="flex items-center gap-2">
+                                <a href="engagement-view.html" class="p-1 text-muted hover:text-foreground transition-colors" title="View">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                                </a>
+                                <a href="#" class="p-1 text-muted hover:text-foreground transition-colors" title="Edit">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    <% end %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

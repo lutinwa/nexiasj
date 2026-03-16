@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  client: one
+  engagement_type: MyString
+  start_year: 1
+  sequence_number: 1
+  code: MyString
+  fees_charged: 9.99
+  reimbursement_billed: 9.99
+  description: MyText
+  status: MyString
+
+two:
+  client: two
+  engagement_type: MyString
+  start_year: 1
+  sequence_number: 1
+  code: MyString
+  fees_charged: 9.99
+  reimbursement_billed: 9.99
+  description: MyText
+  status: MyString
